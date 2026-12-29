@@ -1,0 +1,67 @@
+// The radar's site out of its own repository, with a pretend 7" board on its cable: the drawings of the dashboard are made
+// from its own model. It asks nobody outside. The repository lies beside this one, or where RADAR says.
+const fs = require('fs');
+const http = require('http');
+const path = require('path');
+
+const RADAR = process.env.RADAR ?? path.join(__dirname, '../../OWLOS-FLIGHT-RADAR');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.css': 'text/css', '.wav': 'audio/wav' };
+
+// first of all on the page: nothing goes out, and nothing comes back by itself
+const ALONE = `
+  const ask = window.fetch;
+  window.fetch = (what, how) => (new URL(what.url ?? what, location.href).origin === location.origin ? ask(what, how) : Promise.reject(new TypeError('nobody outside is asked')));
+  navigator.sendBeacon = () => true;`;
+
+// how the board stands on the drawings
+const BOARD = `
+  const b = fakePorts[4].b;
+  b.desk = true;
+  b.app = 'RADAR';
+  b.cfg = { range: 25, backlight: 0, night: 2, bl_pwm: 0, dim_pic: 1, tube_look: 1, tube_labels: 1, tube_lines: 1, tube_rings: 1, tube_beam: 1, tube_behind: 1, fl_lo: 0, fl_hi: 0 };`;
+
+const read = (file) => fs.readFileSync(path.isAbsolute(file) ? file : path.join(RADAR, file));
+const made = {
+  '/version.json': () => JSON.stringify({ version: '0.19', stats: '' }),
+  '/fw/versions.json': () => JSON.stringify({ beta: { version: '0.19', boards: ['wave7'] }, versions: [] }),
+  '/radar/versions.json': () => 'null',
+  '/book.html': () => String(read('site/index.html')).replace('<script type="module" src="flow.js"></script>',
+    `<script>${ALONE}</script><script src="/fakeserial.js"></script><script>${BOARD}</script><script type="module" src="flow.js"></script>`),
+  '/flow.js': () => `${read('site/flow.js')}\nwindow.book = { boards, app, winOf };`,
+  '/map/': () => String(read('site/map/index.html')).replace('<head>', `<head><script>${ALONE}</script>`),
+  '/fakeserial.js': () => read('tools/fakeserial.js'),
+  '/lines.js': () => fs.readFileSync(path.join(__dirname, 'lines.js')),
+  '/edges.js': () => fs.readFileSync(path.join(__dirname, 'edges.js')),
+  '/vector.js': () => fs.readFileSync(path.join(__dirname, 'vector.js')),
+  '/ink.js': () => fs.readFileSync(path.join(__dirname, '7in/ink.js')),
+  '/twin.js': () => fs.readFileSync(path.join(__dirname, '7in/twin.js')),
+  '/twin.html': () => '<!doctype html><meta charset="utf-8"><body style="margin:0;background:#888"><script src="/twin/twin9.js"></script><script type="module">import { Glass } from "/twin.js"; import { ink } from "/ink.js"; window.Glass = Glass; window.ink = ink;</script>',
+};
+
+function where(u) {
+  if (u.startsWith('/twin/')) {
+    return path.join(RADAR, 'web', u.slice(6));
+  }
+  if (u.startsWith('/radar/')) {
+    return path.join('web', u.slice(7));
+  }
+  if (u.startsWith('/tiles/')) {
+    return path.join('tools/preview', u);
+  }
+  return u.startsWith('/shots/') ? u.slice(1) : path.join('site', u);
+}
+
+module.exports = (port) => new Promise((ready) => {
+  const server = http.createServer((q, a) => {
+    const u = decodeURIComponent(new URL(q.url, 'http://x').pathname);
+    let body = null;
+    try {
+      body = made[u] ? made[u]() : u.includes('..') ? null : read(where(u));
+    } catch {
+      body = null;                                     // not there: said as such
+    }
+    a.writeHead(body === null ? 404 : 200, { 'content-type': TYPES[path.extname(u)] ?? 'text/html', 'cache-control': 'no-store' });
+    a.end(body ?? '');
+  });
+  server.listen(port, '127.0.0.1', () => ready(server));
+});
