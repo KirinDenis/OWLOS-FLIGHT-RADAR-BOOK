@@ -7,18 +7,25 @@ all the settings, how to do things step by step, and what to do when something i
 have never heard of a knot: how to read the instruments, why planes fly in storeys, what follows when the pressure falls, where
 to look for a planet, how a ship tells by her lights where she goes, why a WiFi is weak. 43 pages.
 
-[![The desk](7in/radar/5.png)](7in/OWLOS-FLIGHT-RADAR-7IN.pdf)
-[![A window](7in/radar/6.png)](7in/OWLOS-FLIGHT-RADAR-7IN.pdf)
-[![About the weather](7in/radar/19.png)](7in/OWLOS-FLIGHT-RADAR-7IN.pdf)
-[![About the sky](7in/radar/24.png)](7in/OWLOS-FLIGHT-RADAR-7IN.pdf)
+[![The manual of the radar, its first page](7in/OWLOS-FLIGHT-RADAR-7IN.png)](7in/OWLOS-FLIGHT-RADAR-7IN.pdf)
 
 **[The dashboard](7in/OWLOS-FLIGHT-RADAR-7IN-DASHBOARD.pdf)**: the same radar worked from the site, with switches, knobs and
 instruments: what each of them does, window by window, step by step, what is behind it, and what to do when something is wrong. 21 pages.
 
-[![The radar and the site](7in/dashboard/2.png)](7in/OWLOS-FLIGHT-RADAR-7IN-DASHBOARD.pdf)
-[![The dashboard](7in/dashboard/3.png)](7in/OWLOS-FLIGHT-RADAR-7IN-DASHBOARD.pdf)
-[![The panel of RADAR](7in/dashboard/5.png)](7in/OWLOS-FLIGHT-RADAR-7IN-DASHBOARD.pdf)
-[![Step by step](7in/dashboard/19.png)](7in/OWLOS-FLIGHT-RADAR-7IN-DASHBOARD.pdf)
+[![The manual of the dashboard, its first page](7in/OWLOS-FLIGHT-RADAR-7IN-DASHBOARD.png)](7in/OWLOS-FLIGHT-RADAR-7IN-DASHBOARD.pdf)
+
+## CYD, the "Cheap Yellow Display": 2.8", 3.2" and 3.5"
+
+**[The radar](cyd/OWLOS-FLIGHT-RADAR-CYD.pdf)**: which board you have and what its sockets are, what to do when the colours
+are wrong or the touch does not answer, the first start, every window and key, the settings, the light, and what it all means:
+planes, ships, weather, stars, WiFi, knots and feet. 46 pages.
+
+[![The manual of the radar on a CYD, its first page](cyd/OWLOS-FLIGHT-RADAR-CYD.png)](cyd/OWLOS-FLIGHT-RADAR-CYD.pdf)
+
+**[The dashboard](cyd/OWLOS-FLIGHT-RADAR-CYD-DASHBOARD.pdf)**: the same radar worked from the site: every plate with its switches, knobs and
+dials, how to do things step by step, and what to do when something is wrong. 23 pages.
+
+[![The manual of the dashboard of a CYD, its first page](cyd/OWLOS-FLIGHT-RADAR-CYD-DASHBOARD.png)](cyd/OWLOS-FLIGHT-RADAR-CYD-DASHBOARD.pdf)
 
 ## Links
 

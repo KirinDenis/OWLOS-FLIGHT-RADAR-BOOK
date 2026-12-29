@@ -80,7 +80,8 @@ function ships(mm, right) {
 
 /* --- MAP: Trencin, the river and the roads --- */
 
-function map(mm, right) {
+// the land alone, home at 247 240, 9.5 points a kilometre
+function land() {
   const town = (x, y, t, size = 13) => `<text class="silk" style="font-weight: 400" x="${x}" y="${y}" font-size="${size}">${t}</text>`;
   const river = 'M470 0C480 30 476 46 452 70S400 118 372 140S318 160 296 188S214 224 208 250S196 288 172 308S146 340 138 372S118 410 128 440S130 466 126 480';
   let s = `<path d="${river}" style="stroke-width: 6"/><path d="${river}" style="stroke-width: 4.6; stroke: #fff"/>`;
@@ -88,6 +89,11 @@ function map(mm, right) {
   s += line('thin', 'M0 96L52 118L96 104L150 132L226 128L300 160M0 372L58 340L110 352L138 372M230 244L300 286L372 336L398 416L440 480M300 286L330 214L326 178M372 336L434 306L492 318M92 480L104 430L138 372M326 178L352 90L340 0M58 340L44 280L0 246M226 128L214 60L236 0M398 416L320 436L262 480');
   s += line('line', 'M0 300C40 280 44 262 62 240S140 214 158 196S150 118 176 104S238 88 262 62S300 20 306 0', '9 3 2 3');
   s += town(222, 266, 'Trenčín', 16) + town(344, 196, 'Dubnica') + town(404, 404, 'Bánovce') + town(36, 398, 'Nové Mesto') + ring('line white', CX, CY, 6) + ring('solid', CX, CY, 2);
+  return s;
+}
+
+function map(mm, right) {
+  let s = land();
   s += ring('thin', CX, CY, 190, '3 4') + ring('thin', CX, CY, 95, '3 4') + paper(CX + 1, 42, 50, 17) + say(CX + 5, 55, 14, '20 KM') + paper(CX + 1, 137, 24, 17) + say(CX + 5, 150, 14, '10');
   for (const [x, y, d, a, b, tx, ty] of [[186, 44, 276, 'OWL733', '370 47', 66, 40], [104, 170, 350, 'OWL9J', '280 42', 118, 172], [420, 236, 130, 'OWL412', '240 40', 436, 232], [284, 320, 100, 'OWL310', '081 24', 298, 334], [372, 268, 70, 'OWL205', '067 28', 388, 286], [292, 398, 2, 'OWL77H', '390 49', 310, 408], [184, 392, 40, 'OWLG21', '046 05', 198, 424]]) {
     const [ax, ay] = at(x, y, 14, d);
@@ -197,4 +203,4 @@ function find(mm, right) {
 
 const graphs = (mm, right) => whole(pages.graphs(cloud, sun), right, mm);
 
-module.exports = { waves: pages.waves, levels: pages.levels, graphs, side, taken, ships, map, dial, busy, find, ...require('./setup.js'), whole, alone, edge, image };
+module.exports = { waves: pages.waves, levels: pages.levels, graphs, side, taken, ships, map, land, dial, busy, find, ...require('./setup.js'), whole, alone, edge, image };

@@ -1,5 +1,5 @@
 // The books of one board as PDFs: node src/make.js 7in [radar]
-// A PDF goes to 7in/ with a small picture of each page beside it; the large ones, to look at, to src/out/
+// A PDF goes to 7in/ with a picture of its first page beside it; the pictures of all the pages, to look at, to src/out/
 const fs = require('fs');
 const path = require('path');
 const browser = require('./browser.js');
@@ -25,16 +25,15 @@ async function make(name, what, port) {
     console.log(what.key, await b.run(`await Promise.all([...document.images].map((i) => i.decode())); await document.fonts.ready;
       return [...document.querySelectorAll('section')].map((s, i) => { const foot = s.querySelector('footer').getBoundingClientRect().top; const low = Math.max(...[...s.children].filter((e) => e.tagName !== 'FOOTER').map((e) => e.getBoundingClientRect().bottom)); return 'sheet ' + (i + 1) + ': ' + ((foot - low) / 3.7795).toFixed(1) + ' mm left' + (s.scrollWidth > s.clientWidth ? ', TOO WIDE' : ''); }).join('; ');`));
     const pdf = await b.send('Page.printToPDF', { printBackground: true, preferCSSPageSize: true, generateTaggedPDF: true, generateDocumentOutline: true });
-    fs.rmSync(path.join(ROOT, name, what.key), { recursive: true, force: true });
-    fs.mkdirSync(path.join(ROOT, name, what.key), { recursive: true });
+    fs.mkdirSync(path.join(ROOT, name), { recursive: true });
     fs.writeFileSync(path.join(ROOT, name, `${what.file}.pdf`), Buffer.from(pdf.data, 'base64'));
     const shot = async (file, i, scale) => {
       const r = await b.send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: A4[1] * i, width: A4[0], height: A4[1], scale } });
       fs.writeFileSync(file, Buffer.from(r.data, 'base64'));
     };
+    await shot(path.join(ROOT, name, `${what.file}.png`), 0, 0.5);
     for (let i = 0; i < n; i++) {
       await shot(path.join(OUT, `${name}-${what.key}-${i + 1}.png`), i, 1);
-      await shot(path.join(ROOT, name, what.key, `${i + 1}.png`), i, 0.5);
     }
   } finally {
     await b.close();
@@ -44,7 +43,7 @@ async function make(name, what, port) {
 
 const [name, ...only] = process.argv.slice(2);
 const books = require(path.join(__dirname, name, 'book.js'))
-  .map((what, i) => ({ what, port: 9480 + i }))         // a port of its own to each, whether made together or apart
+  .map((what, i) => ({ what, port: 9480 + (process.pid % 500) * 10 + i }))   // a port of its own to each, also beside another board's
   .filter(({ what }) => !only.length || only.includes(what.key));
 Promise.all(books.map(({ what, port }) => make(name, what, port))).then(() => process.exit(0), (e) => {
   console.log(e.message);

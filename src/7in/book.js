@@ -12,7 +12,7 @@ const book = (key, file, name, text, parts) => ({
   file,
   title: `OWLOS Flight Radar, ${name}`,
   board: '7\u2033 WAVESHARE',
-  chapters: [cover('OWLOS Flight Radar', text, parts.map(([part, chapters]) => [part, chapters.map((c) => c.name)])), ...parts.flatMap(([, chapters]) => chapters)],
+  chapters: [cover('OWLOS Flight Radar', text, key === 'radar' ? 'board' : 'dashboard', parts.map(([part, chapters]) => [part, chapters.map((c) => c.name)])), ...parts.flatMap(([, chapters]) => chapters)],
 });
 
 module.exports = [

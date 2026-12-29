@@ -1,8 +1,9 @@
 // The panels under the dashboard's keys: each window's own, the whole board's, and those of a plane and a ship. A number
 // stands over the name of each group of controls
-const { esc, figure, mark, list, names, cards, title } = require('../sheet.js');
+const { figure, mark, list, names, cards, title } = require('../sheet.js');
 const drawing = require('../drawing.js');
-const { box, path, ring } = require('./board.js');
+const typed = require('../typed.js');
+const { path, ring } = require('./board.js');
 
 const [W, H] = [461, 109];
 const pic = (name) => drawing(__dirname, `pics/bay-${name}.svg`, -1, -1, W + 2, H + 2);
@@ -103,13 +104,6 @@ const windows = [{
 
 /* --- the whole board's --- */
 
-// what is typed in DATA, on the dark glass: real fields of the page, not of the panel's drawing
-const typed = (() => {
-  const say = (x, y, text, size = 4.6) => `<text class="glass" x="${x}" y="${y}" font-size="${size}">${esc(text)}</text>`;
-  const rows = [['WIFI', 'OWL NEST'], ['PASSWORD', '••••••••••'], ['HOME', 'Trencin'], ['SHIPS AT', 'Rotterdam'], ['WATCH', 'OWL77H, OWL412, OW-HVY']];
-  return rows.map(([name, v], i) => say(20, 31.7 + 12.83 * i, name, 4) + box('line', 47.9, 26 + 12.83 * i, 92.1, 8.2, 0.8) + say(50.5, 31.7 + 12.83 * i, v)).join('')
-    + box('line', 20, 90.2, 20.9, 7.8, 0.8) + say(25, 95.5, 'SEND', 4.4) + box('line', 44.1, 90.2, 26.3, 7.8, 0.8) + say(49.4, 95.5, 'FORGET', 4.4);
-})();
 const DATA = [
   [8, 'TYPE HERE', 'Click a line, type, press [SEND]. [WIFI] and [PASSWORD]: a network to join. [HOME]: a town, a postcode or two numbers. [SHIPS AT]: a port. [WATCH]: planes to follow, up to eight, commas between them. [FORGET] takes the network in the line WIFI off the board.'],
   [162, 'PLANES FROM', '[SOURCE] FREE needs nothing. FR24 is Flightradar24, for a board that has a key of yours: the link Previous page on the site leads to where it is sent. [SERVER]: which of the free ones is asked first, the other stands by.'],
@@ -164,7 +158,7 @@ const board = [{
 }, {
   name: 'DATA',
   large: true,
-  sheets: [title('What needs a keyboard, and where all of it comes from') + fig('data', DATA, { over: typed }) + told(DATA, 3, 10.6) + cards([
+  sheets: [title('What needs a keyboard, and where all of it comes from') + fig('data', DATA, { over: typed() }) + told(DATA, 3, 10.6) + cards([
     names('A PLACE', [['', 'It is looked up when you press [SEND]. Under the lines stands what came of it.']]),
     names('THE PASSWORD', [['', 'It goes to the board over the cable, and nowhere else.']]),
     names('IT TOOK IT', [['', 'The board joins the new network by itself. The needle of WIFI at the left rises when it is there.']]),

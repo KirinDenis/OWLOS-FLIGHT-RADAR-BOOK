@@ -76,7 +76,7 @@ const degrees = () => {
 const pressures = () => {
   const [a, x] = ruler(8, 13, 79, 960, 1060, 5, 20, 'hPa');
   const other = (y, from, to, step, big, k, unit, dp = 0) => line('line', [13, y], [79, y]) + many(0, Math.round((to - from) / step), 1, (i) => { const v = from + i * step; const q = x(v / k); const b = Math.abs(v / big - Math.round(v / big)) < 1e-6; return line(b ? 'line' : 'thin', [q, y], [q, y - (b ? 2.2 : 1.3)]) + (b ? say(q, y - 3.1, v.toFixed(dp), 'middle', 2.7) : ''); }) + bold(0, y, unit, 'start', 2.7);
-  return draw(38, a + other(19, 720, 795, 5, 20, 0.750062, 'mmHg') + other(30, 28.4, 31.3, 0.1, 0.5, 0.02953, 'inHg', 1) + line('lead', [x(1013.25), 9], [x(1013.25), 14]) + line('lead', [x(1013.25), 20], [x(1013.25), 25]) + line('lead', [x(1013.25), 31], [x(1013.25), 33.4]) + say(x(1013.25), 36.6, 'the average at the sea: 1013, 760, 29.92', 'middle', 2.7));
+  return draw(38, a + other(19, 720, 795, 5, 20, 0.750062, 'mmHg') + other(30, 28.4, 31.3, 0.1, 0.5, 0.02953, 'inHg', 1) + line('lead', [x(1013.25), 9], [x(1013.25), 13]) + line('lead', [x(1013.25), 20], [x(1013.25), 24]) + line('lead', [x(1013.25), 31], [x(1013.25), 33.4]) + say(x(1013.25), 36.6, 'the average at the sea: 1013, 760, 29.92', 'middle', 2.7));
 };
 
 const mercury = () => {
@@ -93,17 +93,17 @@ const mercury = () => {
 const heights = () => {
   const y = (ft) => 60 - ft / 45000 * 58;
   return draw(64, line('edge', [0, 60], [W, 60]) + bold(14, 64, 'feet', 'end', 2.7) + bold(W - 12, 64, 'metres', 'start', 2.7) + many(0, 40000, 10000, (f) => (f ? line('thin', [15, y(f)], [W - 13, y(f)]) : '') + say(14, y(f) + 1, f ? f.toLocaleString('en-US') : '', 'end', 2.7) + say(W - 12, y(f) + 1, f ? Math.round(f * 0.3048).toLocaleString('en-US') : '', 'start', 2.7))
-    + path('line white', `M17 60L24 ${y(17000)}L27 ${y(15500)}L33 ${y(29032)}L38 ${y(20000)}L40 ${y(21500)}L49 60`) + path('thin', `M33 ${y(29032)}L31 ${y(23000)}L34 ${y(20000)}L32 ${y(15000)}`) + say(35.5, y(28600), 'Everest', 'start', 2.7)
-    + plane(57, y(37000), 90, 0.36) + bold(48.5, y(39400), 'jets', 'middle') + plane(65, y(5800), 90, 0.25) + say(61.5, y(5800) + 1, 'small ones', 'end', 2.7) + cloud(57, y(14500), 10));
+    + path('line white', `M17 60L24 ${y(17000)}L27 ${y(15500)}L33 ${y(29032)}L38 ${y(20000)}L40 ${y(21500)}L49 60`) + path('thin', `M33 ${y(29032)}L31 ${y(23000)}L34 ${y(20000)}L32 ${y(15000)}`) + say(35.8, y(26600), 'Everest', 'start', 2.7)
+    + plane(57, y(37000), 90, 0.36) + bold(52, y(37000) + 1, 'jets', 'end') + plane(65, y(5800), 90, 0.25) + say(61.5, y(5800) + 1, 'small ones', 'end', 2.7) + cloud(57, y(14500), 10));
 };
 
 /* --- the sky --- */
 
-const dome = () => {
+const dome = (under = 'a figure with UNDER') => {
   const [x, y, r] = [34, 38, 31];
   const star = at(x, y, r, 43);
   return draw(45, path('edge', `M${x - r} ${y}A${r} ${r} 0 0 1 ${x + r} ${y}`) + line('edge', [0, y], [70, y]) + person(x, y) + line('line', [x, y - 4], star) + line('thin', [x, y - 4], [x, y - r]) + ring('solid', ...star, 1.1)
-    + path('thin', `M${x + 14} ${y - 4}A14 14 0 0 0 ${go([x + 14 * Math.sin(43 * Math.PI / 180) + 0.4, y - 4 - 14 * Math.cos(43 * Math.PI / 180)])}`) + say(x + 14.4, y - 9, '47\u00b0', 'start') + say(x, y - r - 1.6, 'over your head: 90\u00b0', 'middle') + say(x + r + 1.4, y - 1.6, 'horizon: 0\u00b0') + say(star[0] + 2, star[1], 'the star') + say(x, y + 4.6, 'under the horizon: a figure with UNDER', 'middle', 2.7) + line('thin', [x, y - 4], [x + 15, y - 4]));
+    + path('thin', `M${x + 14} ${y - 4}A14 14 0 0 0 ${go([x + 14 * Math.sin(43 * Math.PI / 180) + 0.4, y - 4 - 14 * Math.cos(43 * Math.PI / 180)])}`) + say(x + 14.4, y - 9, '47\u00b0', 'start') + say(x, y - r - 1.6, 'over your head: 90\u00b0', 'middle') + say(x + r + 1.4, y - 1.6, 'horizon: 0\u00b0') + say(star[0] + 2, star[1], 'the star') + say(x, y + 4.6, `under the horizon: ${under}`, 'middle', 2.7) + line('thin', [x, y - 4], [x + 15, y - 4]));
 };
 
 const sundown = () => {
@@ -116,9 +116,9 @@ const sundown = () => {
     + say(W, y - 2, 'the sun is up: DAY', 'end', 2.8) + along(3.2, 'light enough to read outside') + along(9, 'the first stars come out') + along(15, 'the west is still pale') + along(21.5, 'DARK, the night sky', 700) + say(0, y + 4.2, 'horizon', 'start', 2.7));
 };
 
-const month = () => {
+const month = (first = '1ST QTR') => {
   const [x, y, r] = [34, 34, 21];
-  const NAME = ['NEW', 'WAXING', '1ST QTR', 'WAXING', 'FULL', 'WANING', 'LAST QTR', 'WANING'];
+  const NAME = ['NEW', 'WAXING', first, 'WAXING', 'FULL', 'WANING', 'LAST QTR', 'WANING'];
   let s = ring('thin', x, y, r) + ring('edge white', x, y, 3.4) + say(x, y + 7, 'the Earth', 'middle', 2.7) + many(14, 54, 8, (v) => arrow(81, v, 74, v, 'thin')) + say(81, 9.5, 'light of the sun', 'end', 2.7);
   // the sun at the right: the moon between is new; it goes round against the clock, seen from the north
   NAME.forEach((name, k) => {
@@ -129,6 +129,48 @@ const month = () => {
     s += say(tx + (k === 0 ? -0.6 : 0), ty + 1 + (k === 2 ? -0.6 : k === 6 ? 1 : 0), name, k === 0 || k === 1 || k === 7 ? 'start' : k === 2 || k === 6 ? 'middle' : 'end', 2.6);
   });
   return draw(66, s);
+};
+
+// three figures of real stars: hours and degrees of each, and how bright it is
+const PLOUGH = [[11.062, 61.75, 1.8], [11.031, 56.38, 2.3], [11.897, 53.69, 2.4], [12.257, 57.03, 3.3], [12.9, 55.96, 1.8], [13.399, 54.93, 2.2], [13.792, 49.31, 1.9]];
+const HUNTER = [[5.919, 7.41, 0.5], [5.419, 6.35, 1.6], [5.533, -0.3, 2.2], [5.604, -1.2, 1.7], [5.679, -1.94, 1.8], [5.796, -9.67, 2.1], [5.242, -8.2, 0.1]];
+const SWAN = [[20.69, 45.28, 1.3], [20.37, 40.26, 2.2], [19.512, 27.96, 3.1], [20.77, 33.97, 2.5], [19.75, 45.13, 2.9]];
+const star = ([x, y], mag) => ring('solid', x, y, Math.max(0.42, 1.3 - 0.27 * mag));
+const joined = (at, ...ks) => ks.slice(1).map((k, i) => line('thin', at[ks[i]], at[k])).join('');
+
+// facing north on an autumn evening: the pole over the horizon, the Plough under it
+const plough = () => {
+  const [x, y, s] = [50, 6, 0.95];
+  const to = ([h, d]) => [x - (90 - d) * s * Math.sin((0.2 - h) * Math.PI / 12), y - (90 - d) * s * Math.cos((0.2 - h) * Math.PI / 12)];
+  const at = PLOUGH.map(to);
+  const pole = to([2.53, 89.26]);
+  const five = [1, 2, 3, 4].map((k) => [at[0][0] + (pole[0] - at[0][0]) * k / 5, at[0][1] + (pole[1] - at[0][1]) * k / 5]);
+  return draw(56, line('edge', [0, y + 47], [W, y + 47]) + say(x, y + 50.6, 'north', 'middle', 2.7) + say(0, y + 50.6, 'horizon', 'start', 2.7)
+    + joined(at, 0, 1, 2, 3, 0) + joined(at, 3, 4, 5, 6) + line('lead', at[0], pole) + five.map(([a, b]) => line('line', [a - 1, b], [a + 1, b])).join('')
+    + at.map((p, k) => star(p, PLOUGH[k][2])).join('') + star(pole, 0.6) + bold(pole[0] + 3, pole[1] + 1, 'the Pole Star') + say(five[1][0] + 4.4, five[1][1] + 0.6, 'five times') + say(five[1][0] + 4.4, five[1][1] + 4.1, 'the distance') + say(at[0][0] + 3, at[0][1] + 1, 'the front') + say(at[4][0] - 1, at[4][1] - 3.4, 'the handle', 'end') + person(8, y + 47));
+};
+
+// facing south: east at the left
+const south = (h0, d0, s, x, y) => ([h, d]) => {
+  const [a, b, c] = [(h - h0) * Math.PI / 12, d * Math.PI / 180, d0 * Math.PI / 180];
+  const k = s * 360 / Math.PI / (1 + Math.sin(c) * Math.sin(b) + Math.cos(c) * Math.cos(b) * Math.cos(a));
+  return [x - k * Math.cos(b) * Math.sin(a), y - k * (Math.cos(c) * Math.sin(b) - Math.sin(c) * Math.cos(b) * Math.cos(a))];
+};
+
+const orion = () => {
+  const to = south(5.6, 0, 1.15, 42, 23);
+  const at = HUNTER.map(to);
+  const [dog, bull] = [to([6.752, -16.72]), to([4.599, 16.51])];
+  return draw(48, joined(at, 0, 1, 2, 3, 4, 0) + joined(at, 4, 5, 6, 2) + line('lead', at[4], dog) + line('lead', at[2], bull) + at.map((p, k) => star(p, HUNTER[k][2])).join('') + star(dog, -1.4) + star(bull, 0.9)
+    + bold(dog[0] - 3, dog[1] + 1, 'Sirius', 'end') + say(bull[0] + 2.4, bull[1] + 1, 'Aldebaran') + say(at[0][0] - 2.4, at[0][1] + 1, 'Betelgeuse, red', 'end') + say(at[6][0] + 2.4, at[6][1] + 1, 'Rigel, white') + say(at[2][0] + 3, at[2][1] + 2, 'the belt'));
+};
+
+const triangle = () => {
+  const to = south(19.7, 30, 1.1, 40, 24);
+  const at = SWAN.map(to);
+  const [vega, altair] = [to([18.616, 38.78]), to([19.846, 8.87])];
+  return draw(52, line('lead', at[0], vega) + line('lead', vega, altair) + line('lead', altair, at[0]) + joined(at, 0, 1, 2) + joined(at, 3, 1, 4) + at.map((p, k) => star(p, SWAN[k][2])).join('') + star(vega, 0) + star(altair, 0.8)
+    + bold(vega[0] + 3, vega[1] + 1, 'Vega') + bold(at[0][0] - 3, at[0][1] + 1, 'Deneb', 'end') + bold(altair[0] - 3, altair[1] + 1, 'Altair', 'end') + say(at[3][0] - 2.4, at[3][1] + 1, 'the Swan', 'end'));
 };
 
 const lean = () => {
@@ -217,4 +259,4 @@ const ais = () => {
   return draw(37, sea(y, 0, 58) + ship(4, y, 1.3, 'edge white') + waves(15, y - 11, 50, [2.6, 4.6, 6.6]) + path('edge', `M58 ${y}Q60 ${y - 7} 66 ${y - 7}H${W}`) + mast(68, y - 7, 11) + waves(66, y - 18, 290, [2.6, 4.6, 6.6]) + say(W, y - 3, 'a receiver', 'end', 2.7) + say(0, 6, 'name, place, speed, course', 'start', 2.7) + say(0, 9.4, 'every few seconds', 'start', 2.7) + say(29, y + 5, '30 to 60 km over the water', 'middle', 2.7));
 };
 
-module.exports = { miles, minute, logline, degrees, pressures, mercury, heights, dome, sundown, month, lean, born, lows, front, channels, loud, talk, journey, curve, drift, levels, lights, ais };
+module.exports = { plough, orion, triangle, miles, minute, logline, degrees, pressures, mercury, heights, dome, sundown, month, lean, born, lows, front, channels, loud, talk, journey, curve, drift, levels, lights, ais };

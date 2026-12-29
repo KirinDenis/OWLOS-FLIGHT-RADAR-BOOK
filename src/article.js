@@ -4,6 +4,7 @@
 //   | a table | its first row the heads |
 //   ![What it shows](name)     a drawing of pictures.js, by its name
 //   @ sky 0 THE SUN'S CLOCK    one of the six instruments, large, the paragraphs after it beside it
+// told: what a board of its own changes in the text before it is laid out
 const fs = require('fs');
 const { words, esc } = require('./sheet.js');
 
@@ -15,11 +16,11 @@ function table(rows) {
   return `<table><thead>${row('th')(cells[0])}</thead><tbody>${cells.slice(1).map(row('td')).join('')}</tbody></table>`;
 }
 
-module.exports = function article(file, { pictures = {}, dial = null } = {}) {
+module.exports = function article(file, { pictures = {}, dial = null, told = (text) => text } = {}) {
   const dials = [];
   const flow = [];
   let into = flow;
-  for (const part of fs.readFileSync(file, 'utf8').replace(/\r/g, '').trim().split(/\n\s*\n/)) {
+  for (const part of told(fs.readFileSync(file, 'utf8').replace(/\r/g, '')).trim().split(/\n\s*\n/)) {
     const at = part.match(/^@ (\w+) (\d) (.+)$/m);
     const pic = part.match(/^!\[(.+)\]\((\w+)\)$/);
     if (at) {
