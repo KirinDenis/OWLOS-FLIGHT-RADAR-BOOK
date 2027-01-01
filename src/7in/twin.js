@@ -129,6 +129,11 @@ export class Glass {
         this.news();
         this.nets(false);
       }
+      if (m._twin_print) {                             // the e-paper prints when it has something to print
+        m._twin_print(this.t, UTC + Math.floor((this.t - 60000) / 1000));
+        this.p = m._twin_glass();
+        continue;
+      }
       this.p = m._twin_frame(this.t, UTC + Math.floor((this.t - 60000) / 1000), finger ? 1 : 0, finger?.[0] ?? 0, finger?.[1] ?? 0);
       if (this.map && this.beat % 20 === 0) {
         await this.tiles();

@@ -20,13 +20,16 @@ const strip = (on, of) => {
   }
   return figure([-0.3, -0.3, W + 0.3, 4.3], 1, `${s}<rect class="thin" x="0" y="0" width="${W}" height="4"/>`);
 };
-const table = `<table class="light"><tbody>${SAYS.map(([what, colour, on, of, says]) => `<tr><td><b>${what}</b></td><td>${colour}</td><td>${strip(on, of)}</td><td>${esc(says)}</td></tr>`).join('')}</tbody></table>`;
+const tableOf = (all) => `<table class="light"><tbody>${all.map(([what, colour, on, of, says]) => `<tr><td><b>${what}</b></td><td>${colour}</td><td>${strip(on, of)}</td><td>${esc(says)}</td></tr>`).join('')}</tbody></table>`;
+const table = tableOf(SAYS);
 
 const B = 0.235;
 const r2 = (n, y, x) => mark(n, 490, y + 5, 'start', 488, y, x, y);
 const led = figure([-4, -4, 506, 324], B, screen(2, 'set-led', 1 / B) + r2(1, 42, 474) + r2(2, 242, 474));
 
 module.exports = {
+  SAYS,
+  tableOf,
   name: 'THE LIGHT',
   large: true,
   sheets: [

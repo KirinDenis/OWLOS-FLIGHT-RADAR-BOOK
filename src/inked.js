@@ -5,7 +5,7 @@ const path = require('path');
 const site = require('./site.js');
 const browser = require('./browser.js');
 
-const one = async (folder, { board, jobs, what }, only, port) => {
+const one = async (folder, { board, jobs, what, help = {} }, only, port) => {
   const server = await site(port);
   const b = await browser(port + 600);
   const lists = path.join(__dirname, 'out/lists');
@@ -24,7 +24,9 @@ const one = async (folder, { board, jobs, what }, only, port) => {
         continue;
       }
       const out = JSON.parse(await b.run(`const g = new Glass(); const pics = {}; await g.start(${JSON.stringify({ utc: job.utc, home: job.home })}); const k = g.w / 320; const { P, NETS } = ${JSON.stringify(what)}; g.held('OWL NEST', (at) => g.m._book_net(1, at)); NETS.forEach((n) => g.held(n[0], (at) => g.m._book_ap(at, n[1], n[2], n[3])));
-        const take = async (n) => { g.m._rec_on(1); await g.run(1); g.m._rec_on(0); pics[n] = [g.w, g.h, g.m.UTF8ToString(g.m._rec_said()), g.picture().toDataURL()]; };
+        const take = async (n) => {
+          if (g.m._book_draw) { g.m._twin_due(g.t); await g.run(33); g.m._rec_on(1); g.m._book_draw(); g.m._twin_glass(); } else { g.m._rec_on(1); await g.run(1); }
+          g.m._rec_on(0); pics[n] = [g.w, g.h, g.m.UTF8ToString(g.m._rec_said()), g.picture().toDataURL()]; };
         const seen = async (word) => {                       // where a word stands on the screen now
           g.m._rec_on(1); await g.run(1); g.m._rec_on(0);
           for (const l of g.m.UTF8ToString(g.m._rec_said()).split('\\n')) {
@@ -34,6 +36,7 @@ const one = async (folder, { board, jobs, what }, only, port) => {
           }
           return null;
         };
+        ${Object.entries(help).map(([n, f]) => `const ${n} = ${f.toString()};`).join(' ')}
         const job = ${job.toString()};
         await job(g, { take, seen, tap: ([x, y], ms) => g.tap(x, y, ms), k, P });
         return JSON.stringify(pics);`));

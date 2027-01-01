@@ -1,8 +1,8 @@
 # Making the PDFs
 
 Node 22, Edge or Chrome (its path in `BROWSER` if it is not Edge in its usual place), and the radar's repository beside this
-one (or its path in `RADAR`) with the twins of the site built into its `web`: `twin9` for the 7", `twin1` for the CYD. For the CYD emscripten too, its folder in
-`EMSDK`.
+one (or its path in `RADAR`) with the twins of the site built into its `web`: `twin9` for the 7", `twin1` for the CYD, `twin4` for the round boards, `twin5` for the e-paper. For all but the
+7" emscripten too, its folder in `EMSDK`.
 
     node src/7in/draw.js             the dashboard's plates as lines, into src/7in/pics
     node src/7in/screens.js          the radar's own screens as outlines, into src/7in/pics
@@ -14,6 +14,11 @@ one (or its path in `RADAR`) with the twins of the site built into its `web`: `t
     node src/inked.js cyd sky set    some of the jobs only, their names are in cyd/screens.js
     node src/cyd/draw.js             the plates of its dashboard as lines, into src/cyd/pics
     node src/make.js cyd             both PDFs and a picture of the first page of each, into cyd
+
+    node src/record.js 4 5           the same for the round boards and the e-paper
+    node src/inked.js round          their screens, into src/round/pics; and so on with paper
+    node src/round/draw.js           the plates of their dashboards
+    node src/make.js round           their PDFs
 
 Every drawing is an SVG of lines and outlines, no picture of dots, so it is sharp at any size and in print:
 
@@ -32,7 +37,8 @@ Every drawing is an SVG of lines and outlines, no picture of dots, so it is shar
 The order of the chapters is in `book.js` of each folder. The first page with the contents is `the-cover.js`: its page numbers
 come by themselves. The chapters to read are plain text, `7in/text/*.md`, and `article.js` sets them in three columns over as
 many sheets as they need. The CYD has the same ones: `cyd/the-reading.js` says what is different there, and stops if a
-sentence it changes is no longer in the text.
+sentence it changes is no longer in the text. `round/the-reading.js` and `paper/the-reading.js` go on from there. `reading.js` does
+it, and `plates.js` is what the sheets of the dashboards' panels have alike.
 
     ## A heading
     A paragraph, with [KEY] for a key on the screen and **bold** words.

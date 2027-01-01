@@ -11,13 +11,14 @@ const hands = [
   ['toggle', 'TOGGLE', 'Click its top, its middle or its foot: the lever goes there, and the lamp beside the word lights.'],
   ['rocker', 'ROCKER', 'Press the half you want. The half that is lit is the one that holds.'],
   ['ring', 'COMPASS RING', 'Turn the knob under it, or take the ring itself. Press the knob: north is up again.'],
+  ['dial', 'THE BOARD\'S DIAL', 'Take it and turn it, each click is a step. A short click on it is a press, a long one holds it down.'],
   ['breaker', 'BREAKER', 'Press it in, press it out. The lamp over it is lit while it is on.'],
   ['wheels', 'WHEEL', 'Pull it up or down: the figures roll. A click on its upper or lower half is one step.'],
   ['units', 'UNITS', 'Each click is the next one: kilometres, nautical miles, miles.'],
   ['key', 'KEY', 'Brings its panel out below, and is lit while the panel is there.'],
   ['guard', 'COVER', 'Over what is not to be pressed by accident. Lift it first, then throw the switch.'],
 ];
-const cards = (folder, NEAR, list_, from, high) => `<div class="near">${list_.map(([n, name, text], i) => { const [x0, y0, x1, y1] = NEAR[n][1]; const [w, h] = [x1 - x0, y1 - y0]; return `<figure><div class="hold" style="height:${high}mm"><svg viewBox="0 0 ${w} ${h}" style="width:${(w * D).toFixed(1)}mm;height:${(h * D).toFixed(1)}mm">${drawing(folder, `pics/near-${n}.svg`, 0, 0, w, h)}</svg></div><figcaption><b>${from + i}&ensp;${name}</b><br>${esc(text)}</figcaption></figure>`; }).join('')}</div>`;
+const cards = (folder, NEAR, list_, from, high) => `<div class="near">${list_.map(([n, name, text], i) => { const [x0, y0, x1, y1] = NEAR[n][1]; const [w, h] = [x1 - x0, y1 - y0]; return `<figure><div class="hold" style="height:${high}mm"><svg viewBox="0 0 ${w} ${h}" style="width:${(w * D).toFixed(1)}mm;height:${(h * D).toFixed(1)}mm">${drawing(folder, `pics/near-${n}.svg`, 0, 0, w, h)}</svg></div><figcaption><b>${from + i}&ensp;${esc(name)}</b><br>${esc(text)}</figcaption></figure>`; }).join('')}</div>`;
 
 // the line over the panel: the board's name, how the panel looks
 const bar = (name) => figure([0, -10, 461, 22], S, (() => {
@@ -31,7 +32,8 @@ const bar = (name) => figure([0, -10, 461, 22], S, (() => {
 })());
 const letters = (items, cols) => `<ol style="columns: ${cols}">${items.map(([n, name, text]) => `<li><i>${n}</i><div><b>${name}</b> ${esc(text)}</div></li>`).join('')}</ol>`;
 // folder: whose drawings; NEAR: which parts of the panel they are; name: the board's, as the site has it
-module.exports = (folder, NEAR, name) => title('How a hand works them') + cards(folder, NEAR, hands.slice(0, 5), 1, 56) + cards(folder, NEAR, hands.slice(5), 6, 32)
+// a dashboard without one of the controls has no drawing of it
+module.exports = (folder, NEAR, name) => { const has = hands.filter(([n]) => NEAR[n]); const tall = has.findIndex(([n]) => n === 'breaker'); return title('How a hand works them') + cards(folder, NEAR, has.slice(0, tall), 1, 56) + cards(folder, NEAR, has.slice(tall), tall + 1, 32)
   + next('The line over the panel') + bar(name) + letters([
     ['A', 'LIVE', 'The board is on the cable: what you turn here, it does at once.'],
     ['B', 'FOUR COLOURS', 'Blue, teal, grey, brown. How the panel looks is yours: the board does not change.'],
@@ -41,5 +43,5 @@ module.exports = (folder, NEAR, name) => title('How a hand works them') + cards(
     ['', 'WHAT IS IT?', 'Let the mouse rest on anything here: a card says what it does.'],
     ['', 'ITS WHEEL', 'The mouse\'s own wheel turns what you clicked last.'],
     ['', 'NO MOUSE', 'Tab comes to a plate, left and right go from thing to thing, up and down turn it, Enter presses.'],
-  ], 3);
+  ], 3); };
 module.exports.more = '.near { margin-top: 2mm; } .near figure { width: 48mm; } .near figcaption { height: 15.500mm; }';

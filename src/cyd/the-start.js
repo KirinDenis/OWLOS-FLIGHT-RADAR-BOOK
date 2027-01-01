@@ -16,8 +16,8 @@ const flash = [
   ['2. CONNECT', 'Press [CONNECT A DEVICE] on the site and choose the port in the window that comes up. Then choose your board from the cards: the name printed on its back is on its card.'],
   ['3. WRITE THE FIRMWARE', 'Tick Erase if the board is new, then press [FLASH]. This book is about version 0.19: if the site offers STABLE and BETA, take the one that says so. Leave the cable alone till it is done.'],
   ['4. LOOK AT THE COLOURS', 'Wrong colours, or everything in a mirror? Press BOOT in the first seconds: the chapter THE SCREEN.'],
-  ['5. FIVE CROSSES', 'Press each one in its middle: the chapter THE TOUCH. Then the desk is there.'],
-  ['6. NO WIFI YET', 'Open RADAR. The planes you see are made up, and a card says DEMO. From here on the pictures lead you.'],
+  ['5. FIVE CROSSES', 'Press each one in its middle: the chapter THE TOUCH. Then the radar is there.'],
+  ['6. NO WIFI YET', 'The planes you see are made up, and a card says DEMO. From here on the pictures lead you.'],
 ];
 const card = ([a, b]) => names(a, [['', b]]);
 

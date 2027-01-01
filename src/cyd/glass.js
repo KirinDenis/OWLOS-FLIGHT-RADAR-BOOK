@@ -84,4 +84,4 @@ function card(mm, name = 'ILI9341 V2') {
   return `${desk(D28, mm * 3).replace('<g ', '<g transform="scale(0.33333)" ')}${wrap(path('edge white', `M${x + 6} ${y}H${x + w}V${y + h - 6}L${x + w - 6} ${y + h}H${x}V${y + 6}Z`) + small(160, y + 13, 'SCREEN WRONG? PRESS BOOT') + small(160, y + 23.5, `NOW ${name}`) + path('line', `M${x + 8} ${y + h - 4.5}h92`), mm)}`;
 }
 
-module.exports = { desk28, desk35, crosses, card, small, ring, path, box, say, wrap, D28, D35 };
+module.exports = { ICONS, grown, desk28, desk35, crosses, card, small, cross, ring, path, box, say, wrap, D28, D35 };

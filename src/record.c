@@ -53,9 +53,28 @@ void __wrap_gfx_poly(canvas_t *cv, const float *xy, int n, uint32_t c, int a)
     __real_gfx_poly(cv, xy, n, c, a);
 }
 
+#if RADAR_EPAPER
+#include "paper.h"
+/* the paper's own lines; where the canvas is not soft they call the ones above */
+#undef W
+#define W(name, args, pass, ...) \
+    void __real_##name args; \
+    void __wrap_##name args { if (cv->soft) { say(cv, __VA_ARGS__); } __real_##name pass; }
+
+W(paper_line, (canvas_t *cv, float x0, float y0, float x1, float y1, float w, uint32_t c), (cv, x0, y0, x1, y1, w, c), "line %.2f %.2f %.2f %.2f %.2f %u 255", F(x0), F(y0), F(x1), F(y1), F(w), c & 0xFFFFFFu)
+W(paper_disc, (canvas_t *cv, float cx, float cy, float r, uint32_t c), (cv, cx, cy, r, c), "disc %.2f %.2f %.2f %u 255", F(cx), F(cy), F(r), c & 0xFFFFFFu)
+W(paper_ring, (canvas_t *cv, float cx, float cy, float r, float w, uint32_t c), (cv, cx, cy, r, w, c), "ring %.2f %.2f %.2f %.2f %u 255", F(cx), F(cy), F(r), F(w), c & 0xFFFFFFu)
+#endif
+
 /* a text: where its base line is, and how wide a letter is, which says how large the letters are */
 static void text(const canvas_t *cv, const font_t *f, int x, int y, const char *s, uint32_t c, int a, int maxw)
 {
+#if RADAR_EPAPER
+    if (f == &FONT_PAPER_S || f == &FONT_PAPER_M || f == &FONT_PAPER_L || f == &FONT_PAPER_XL || f == &FONT_PAPER_XXL) {
+        say(cv, "print %d %d %d %d %d %u %d %s", x, y + f->ascent, f->line_h, font_width(f, s), maxw, c & 0xFFFFFFu, a, s);   // bold ones, each letter as wide as it is
+        return;
+    }
+#endif
     int adv = 0;
     for (int i = 0; i < f->count; i++) if (f->glyphs[i].cp == '0') adv = f->glyphs[i].adv;
     say(cv, "text %d %d %d %d %d %u %d %s", x, y + f->ascent, adv, f->line_h, maxw, c & 0xFFFFFFu, a, s);
@@ -78,3 +97,13 @@ int __wrap_font_text_rim(canvas_t *cv, const font_t *f, int x, int y, const char
     text(cv, f, x, y, s, c, a, 0);
     return __real_font_text_rim(cv, f, x, y, s, c, a, rc, ra, m, size);
 }
+#if RADAR_EPAPER
+/* turned a quarter: where its base line is, which stands upright */
+int __real_font_text_down(canvas_t *cv, const font_t *f, int x, int y, const char *s, uint32_t c);
+int __wrap_font_text_down(canvas_t *cv, const font_t *f, int x, int y, const char *s, uint32_t c)
+{
+    const int wide = font_width(f, s);
+    say(cv, "down %d %d %d %d %u 255 %s", x - f->ascent, y, f->line_h, wide, c & 0xFFFFFFu, s);
+    return __real_font_text_down(cv, f, x, y, s, c);
+}
+#endif

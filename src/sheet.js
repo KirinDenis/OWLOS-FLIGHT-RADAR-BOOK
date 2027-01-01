@@ -61,6 +61,9 @@ h2.next { border-top: 0.2mm solid #000; padding-top: 2.4mm; margin-top: 2.6mm; }
 .fig .size { fill: #000; stroke: none; font: calc(var(--mm) * 2.9) Arial, Helvetica, sans-serif; }
 .fig .silk { fill: #000; stroke: none; font-family: Arial, Helvetica, sans-serif; font-weight: 700; }
 .fig .glass { fill: #000; stroke: none; font-family: "Cascadia Mono", Consolas, monospace; white-space: pre; }
+.fig .bold { fill: #000; stroke: none; font-family: "DejaVu Sans", Verdana, sans-serif; font-weight: 700; white-space: pre; }
+.fig .bold.paper, .fig .glass.paper, .fig .silk.paper { fill: #fff; }
+.fig .fine { stroke-width: calc(var(--mm) * 0.14); }
 kbd { font: 700 0.86em/1 Arial, Helvetica, sans-serif; border: 0.2mm solid #000; border-radius: 0.8mm; padding: 0.1mm 0.9mm; white-space: nowrap; }
 ol { list-style: none; padding: 0; column-gap: 7mm; margin-top: 4mm; }
 li { display: flex; break-inside: avoid; margin-bottom: 1.1mm; }

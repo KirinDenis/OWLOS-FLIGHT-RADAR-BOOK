@@ -36,6 +36,7 @@ const five = figure([-0.2, -1, 96.2, 73], 1, `<svg x="0" y="0" width="96" height
 
 
 module.exports = {
+  touched,
   name: 'THE TOUCH',
   large: true,
   sheets: [
@@ -46,7 +47,7 @@ module.exports = {
       ['HOW TO PRESS', [['R', 'A fingernail, a stylus, the end of a pen with no ink. One point, pressed. The soft side of a finger is too wide for it, and a light touch is no press. A glove is no trouble.'], ['C', 'A bare finger, lightly, as on a phone. A nail, a pen or a glove: nothing.']]],
       ['WHO HAS WHICH', [['2.8\u2033', 'always R. A 2.8\u2033 sold with a C is another board, this is not its firmware.'], ['3.5\u2033', 'R or C. The radar finds out by itself at every start.'], ['3.2\u2033', 'R, C, or N: no touch at all.']]],
       ['WHY THE CROSSES', [['', 'The touch and the picture are two things, laid one on the other by hand, never twice the same. Five points tell the radar how they lie. It asks once, after the firmware is written.']]],
-      ['HOW TO DO IT', [['1', 'Press the middle of the cross that is lit and hold it for a second.'], ['2', 'Let go: the next one comes.'], ['3', 'TOUCH ALIGNED, and the desk is there. TRY AGAIN: one of them was not hit well, all five once more.']]],
+      ['HOW TO DO IT', [['1', 'Press the middle of the cross that is lit and hold it for a second.'], ['2', 'Let go: the next one comes.'], ['3', 'TOUCH ALIGNED, and the radar is there. TRY AGAIN: one of them was not hit well, all five once more.']]],
       ['IT MISSES THE KEYS', [['', 'Do the crosses again: the gear, VIEW, [ALIGN] on the row TOUCH; or on the dashboard, the plate SCREEN, [ALIGN].']]],
       ['NO TOUCH, OR NO WISH', [['', 'Hold [BOOT] for a second: the crosses go. As long as they were not done they come back at the next start. Everything can be set from the site as well.']]],
     ].map(([h, all]) => names(h, all)).join('').replace(/\[([^\]]+)\]/g, '<kbd>$1</kbd>')}</div></div>`,

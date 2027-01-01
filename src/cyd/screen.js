@@ -101,4 +101,4 @@ module.exports = function screen(b, name, mm, what = {}) {
   const id = `glass${++ids}`;
   return `<clipPath id="${id}"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath><g clip-path="url(#${id})">${svg}</g><rect class="line" x="-2" y="-2" width="${W + 4}" height="${H + 4}" rx="2"/>`;
 };
-Object.assign(module.exports, { SIZE, moon, paper, line, ring, box });
+Object.assign(module.exports, { SIZE, moon, paper, line, ring, box, scope, dial, white, ringOfClouds, says: SAYS });

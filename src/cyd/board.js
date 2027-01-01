@@ -59,10 +59,10 @@ const BOARDS = {
 
 const plate = ({ w, h }) => box('edge white', 0, 0, w, h, 3.4);
 
-// the board from the front. picture: what is on its screen, an svg's inside, W by H
+// the board from the front: in the notch the plain underside of the chip's board, its aerial is on the other face. picture: what is on its screen, an svg's inside, W by H
 function front(b, picture, [W, H]) {
   const { frame, picture: p, notch, light: led, eye: cds, sockets } = b.front;
-  let s = sockets.map((y) => box('thin white', 1, y - 0.7, 2.2, 1.4, 0.7)).join('') + box('line', notch[0], notch[1], b.w - notch[0], notch[2]) + path('thin', `M${b.w - 1.4} ${notch[1] + 1.6}h-3.4v2.4h3.4v2.4h-3.4v2.4h3.4v2.4h-3.4v2.4h3.4v2.4h-3.4`);
+  let s = sockets.map((y) => box('thin white', 1, y - 0.7, 2.2, 1.4, 0.7)).join('') + box('line', notch[0], notch[1], b.w - notch[0], notch[2]);
   const usb = b.usb === 'c' ? [-1.2, 9] : [-1.4, 7.2];
   s = box('edge white', usb[0], (sockets[0] + sockets[1]) / 2 - usb[1] / 2, 4, usb[1], 0.8) + plate(b) + holes(b) + s + (led ? light(...led) : '') + eye(...cds);
   s += box('edge white', frame[0], 0.2, frame[1], b.h - 0.4, 0.3) + path('thin', `M${frame[0] + 1.7} 0.2V${b.h - 0.2}M${frame[0] + 3} 1.2H${frame[0] + frame[1] - 1}V${b.h - 1.2}H${frame[0] + 3}Z`);

@@ -1,9 +1,6 @@
 // The chapters to read. A small board's own section comes first (cyd/text), then the text of the 7" book (7in/text): what is
 // said there of keys and pages the small boards do not have is said here their way
-const fs = require('fs');
-const path = require('path');
-const article = require('../article.js');
-const pictures = require('../7in/pictures.js');
+const reading = require('../reading.js');
 
 // without: sections left out. says: [what stands there, what it is here]
 const HERE = {
@@ -112,34 +109,10 @@ const HERE = {
   },
 };
 
-// fails when a sentence is no longer there: the two books are to be changed together
-function told(name) {
-  const own = path.join(__dirname, 'text', `${name}.md`);
-  return (text) => {
-    let t = text.slice(text.search(/^(?!@)(## |\*\*)/m));   // without the six instruments
-    for (const head of HERE[name].without) {
-      const from = t.indexOf(`## ${head}\n`);
-      if (from < 0) {
-        throw new Error(`${name}: no section ${head}`);
-      }
-      const to = t.indexOf('\n## ', from + 1);
-      t = t.slice(0, from) + (to < 0 ? '' : t.slice(to + 1));
-    }
-    for (const [was, is] of HERE[name].says) {
-      const next = t.replace(was, () => is);
-      if (next === t) {
-        throw new Error(`${name}: not in the text: ${was}`);
-      }
-      t = next;
-    }
-    return (fs.existsSync(own) ? `${fs.readFileSync(own, 'utf8').trim()}\n\n` : '') + t;
-  };
-}
-
-const drawn = { ...pictures, month: () => pictures.month('FIRST QTR'), dome: () => pictures.dome('a minus before the figure') };
-const chapter = (name, file) => ({ name, sheets: [article(path.join(__dirname, '../7in/text', `${file}.md`), { pictures: drawn, told: told(file) }).flow] });
+const chapter = reading(__dirname, HERE);
 
 module.exports = {
+  HERE,
   planes: chapter('ABOUT PLANES', 'planes'),
   ships: chapter('ABOUT SHIPS', 'ships'),
   weather: chapter('ABOUT THE WEATHER', 'weather'),
