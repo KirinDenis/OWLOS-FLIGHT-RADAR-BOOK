@@ -147,4 +147,4 @@ const PAGES = `
   return sheets.length;
 `;
 
-module.exports = { PAGES, esc, words, figure, line, mark, size, list, row, steps, names, cards, title, next, book };
+module.exports = { PAGES, STYLE, esc, words, figure, line, mark, size, list, row, steps, names, cards, title, next, book };

@@ -1,5 +1,5 @@
 // The books of one board as PDFs: node src/make.js 7in [radar]
-// A PDF goes to 7in/ with a picture of its first page beside it; the pictures of all the pages, to look at, to src/out/
+// A PDF goes to 7in/ with the drawing of its first page beside it as a picture; the pictures of all the pages, to look at, to src/out/
 const fs = require('fs');
 const path = require('path');
 const browser = require('./browser.js');
@@ -27,13 +27,14 @@ async function make(name, what, port) {
     const pdf = await b.send('Page.printToPDF', { printBackground: true, preferCSSPageSize: true, generateTaggedPDF: true, generateDocumentOutline: true });
     fs.mkdirSync(path.join(ROOT, name), { recursive: true });
     fs.writeFileSync(path.join(ROOT, name, `${what.file}.pdf`), Buffer.from(pdf.data, 'base64'));
-    const shot = async (file, i, scale) => {
-      const r = await b.send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: A4[1] * i, width: A4[0], height: A4[1], scale } });
+    const shot = async (file, clip) => {
+      const r = await b.send('Page.captureScreenshot', { format: 'png', clip: { scale: 1, ...clip } });
       fs.writeFileSync(file, Buffer.from(r.data, 'base64'));
     };
-    await shot(path.join(ROOT, name, `${what.file}.png`), 0, 0.5);
+    const drawn = await b.run("const r = document.querySelector('section .fig').getBoundingClientRect(); return { x: r.x - 6, y: r.y - 6, width: r.width + 12, height: r.height + 12 };");
+    await shot(path.join(ROOT, name, `${what.file}.png`), drawn);
     for (let i = 0; i < n; i++) {
-      await shot(path.join(OUT, `${name}-${what.key}-${i + 1}.png`), i, 1);
+      await shot(path.join(OUT, `${name}-${what.key}-${i + 1}.png`), { x: 0, y: A4[1] * i, width: A4[0], height: A4[1] });
     }
   } finally {
     await b.close();

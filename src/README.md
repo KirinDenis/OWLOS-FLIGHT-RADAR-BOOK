@@ -6,19 +6,21 @@ one (or its path in `RADAR`) with the twins of the site built into its `web`: `t
 
     node src/7in/draw.js             the dashboard's plates as lines, into src/7in/pics
     node src/7in/screens.js          the radar's own screens as outlines, into src/7in/pics
-    node src/make.js 7in             both PDFs and a picture of the first page of each, into 7in
+    node src/make.js 7in             both PDFs, and the drawing of each one's first page as a picture, into 7in
     node src/make.js 7in radar       one of them: radar or dashboard
 
     node src/record.js 1 2           two twins, the 2.8" and the 3.5", that tell what they draw
     node src/inked.js cyd            they are worked like the boards, and their screens go into src/cyd/pics
     node src/inked.js cyd sky set    some of the jobs only, their names are in cyd/screens.js
     node src/cyd/draw.js             the plates of its dashboard as lines, into src/cyd/pics
-    node src/make.js cyd             both PDFs and a picture of the first page of each, into cyd
+    node src/make.js cyd             both PDFs, and the drawing of each one's first page as a picture, into cyd
 
     node src/record.js 4 5           the same for the round boards and the e-paper
     node src/inked.js round          their screens, into src/round/pics; and so on with paper
     node src/round/draw.js           the plates of their dashboards
     node src/make.js round           their PDFs
+
+    node src/banner.js               the banner of the README, banner.png, from the drawings of all the books
 
 Every drawing is an SVG of lines and outlines, no picture of dots, so it is sharp at any size and in print:
 
